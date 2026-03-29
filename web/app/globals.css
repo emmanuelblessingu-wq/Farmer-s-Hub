@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
+/* Harvest design tokens (Farmers Hub Requirements §3.1) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fh-green-900: #1b5e20;
+  --fh-green-700: #2e7d32;
+  --fh-green-500: #4caf50;
+  --fh-green-50: #e8f5e9;
+  --fh-ink-900: #1a1a1a;
+  --fh-ink-600: #4a4a4a;
+  --fh-ink-400: #757575;
+  --fh-ink-200: #e0e0e0;
+  --fh-ink-50: #fafafa;
+  --fh-red-800: #c62828;
+  --fh-amber-800: #e65100;
+  --fh-blue-800: #1565c0;
+  --fh-earth-700: #8d6e00;
+  --background: var(--fh-ink-50);
+  --foreground: var(--fh-ink-900);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-harvest-green-900: var(--fh-green-900);
+  --color-harvest-green-700: var(--fh-green-700);
+  --color-harvest-green-500: var(--fh-green-500);
+  --color-harvest-green-50: var(--fh-green-50);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #121212;
+    --foreground: #fafafa;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
