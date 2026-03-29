@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { SiteShell } from "@/components/SiteShell";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,8 +16,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Farmers Hub",
-  description: "Real-time market access for agricultural producers",
+  title: {
+    default: "Farmers Hub",
+    template: "%s · Farmers Hub",
+  },
+  description:
+    "Real-time prices, buyers, weather, research, and expert advice — built for smallholders in Nigeria and beyond.",
 };
 
 export default function RootLayout({
@@ -29,7 +34,9 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col bg-fh-ink-50 font-sans text-fh-ink-900">
+        <SiteShell>{children}</SiteShell>
+      </body>
     </html>
   );
 }

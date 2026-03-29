@@ -28,6 +28,15 @@
   --color-harvest-green-700: var(--fh-green-700);
   --color-harvest-green-500: var(--fh-green-500);
   --color-harvest-green-50: var(--fh-green-50);
+  --color-fh-ink-900: var(--fh-ink-900);
+  --color-fh-ink-600: var(--fh-ink-600);
+  --color-fh-ink-400: var(--fh-ink-400);
+  --color-fh-ink-200: var(--fh-ink-200);
+  --color-fh-ink-50: var(--fh-ink-50);
+  --color-fh-red-800: var(--fh-red-800);
+  --color-fh-amber-800: var(--fh-amber-800);
+  --color-fh-blue-800: var(--fh-blue-800);
+  --color-fh-earth-700: var(--fh-earth-700);
 }
 
 @media (prefers-color-scheme: dark) {
