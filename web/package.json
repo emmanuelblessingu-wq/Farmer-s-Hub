@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "clean": "rm -rf .next",
+    "prebuild": "node -e \"const fs=require('fs');const path=require('path');const app=path.join('app');const shell=path.join(app,'(shell)');const routes=['dashboard','prices','marketplace','weather','research','experts','insights'];for(const r of routes){const dup=path.join(app,r,'page.tsx');if(fs.existsSync(dup)){console.error('Remove duplicate route: '+dup+' — use app/(shell)/'+r+'/page.tsx only');process.exit(1);}}\"",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

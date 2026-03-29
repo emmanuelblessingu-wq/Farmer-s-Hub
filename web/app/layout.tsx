@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import { SiteShell } from "@/components/SiteShell";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+/* Typography matches FarmersHub_Complete.jsx (DM Sans + Fraunces, not Inter). */
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "600", "700", "900"],
   display: "swap",
 });
 
@@ -32,10 +34,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-fh-ink-50 font-sans text-fh-ink-900">
-        <SiteShell>{children}</SiteShell>
+      <body className="min-h-full bg-[#FAFAF7] font-sans text-[#1A1A1A]">
+        <div className="fh-grain pointer-events-none fixed inset-0 z-[9999] opacity-[0.03]" />
+        {children}
       </body>
     </html>
   );
